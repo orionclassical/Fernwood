@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fernwood — A greener kind of shopping</title>
+<meta name="description" content="Fernwood is an independent shop for houseplants, pots, and plant care tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo" aria-label="Fernwood home">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M14 26C14 26 5 21 5 12.5C5 7 9 3 14 3C19 3 23 7 23 12.5C23 21 14 26 14 26Z" fill="var(--sage)"/>
+        <path d="M14 26V10" stroke="var(--pine)" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <span>Fernwood</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary">
+      <a href="#shop">Shop</a>
+      <a href="#care">Plant Care</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <button class="cart-btn" id="cartToggle" aria-haspopup="dialog" aria-controls="cartDrawer" aria-label="Open cart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 8H20L18.5 19.5C18.4 20.3 17.7 21 16.8 21H9.2C8.3 21 7.6 20.3 7.5 19.5L6 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M9 8V6C9 3.8 10.8 2 13 2C15.2 2 17 3.8 17 6V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Est. in a Brooklyn stairwell, 2019</p>
+        <h1>Things that <em>grow</em>, sold&nbsp;by people who watch them.</h1>
+        <p class="hero-sub">Houseplants, hand-thrown pots, and the few tools worth owning — chosen by a shop that actually keeps every one of these alive first.</p>
+        <div class="hero-actions">
+          <a href="#shop" class="btn btn-primary">Browse the shop</a>
+          <a href="#care" class="btn btn-ghost">Read the care notes</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 320 380" width="100%" height="100%">
+          <ellipse cx="160" cy="352" rx="90" ry="14" fill="var(--pine)" opacity="0.08"/>
+          <path d="M110 340 L130 210 L190 210 L206 340 Z" fill="var(--clay)"/>
+          <path d="M110 340 L206 340 L202 352 L114 352 Z" fill="var(--clay-dark)"/>
+          <rect x="122" y="196" width="76" height="18" rx="3" fill="var(--clay-dark)"/>
+          <path id="stem1" d="M160 200 C150 150 190 120 150 70" stroke="var(--pine)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path id="stem2" d="M160 200 C175 145 130 110 160 55" stroke="var(--sage)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path id="stem3" d="M160 200 C168 160 210 150 190 95" stroke="var(--pine)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <g fill="var(--sage)">
+            <ellipse cx="150" cy="70" rx="20" ry="12" transform="rotate(-30 150 70)"/>
+            <ellipse cx="160" cy="55" rx="22" ry="13" transform="rotate(15 160 55)"/>
+            <ellipse cx="190" cy="95" rx="16" ry="10" transform="rotate(-10 190 95)"/>
+          </g>
+          <g fill="var(--pine)" opacity="0.9">
+            <ellipse cx="130" cy="120" rx="14" ry="9" transform="rotate(20 130 120)"/>
+            <ellipse cx="185" cy="150" rx="14" ry="9" transform="rotate(-25 185 150)"/>
+            <ellipse cx="145" cy="175" rx="12" ry="8" transform="rotate(10 145 175)"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <svg class="vine-divider" id="vine" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+      <path id="vinePath" d="M0 40 Q 100 10, 200 40 T 400 40 T 600 40 T 800 40 T 1000 40 T 1200 40"
+        fill="none" stroke="var(--sage)" stroke-width="2"/>
+    </svg>
+  </section>
+
+  <!-- ============ CATEGORY FILTER ============ -->
+  <section class="shop-section" id="shop">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The shop</h2>
+        <p>Every plant left our stairwell rooted, watered, and labeled with what it actually needs.</p>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="Filter products by category">
+        <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-btn" data-filter="plants" role="tab" aria-selected="false">Plants</button>
+        <button class="filter-btn" data-filter="pots" role="tab" aria-selected="false">Pots &amp; Planters</button>
+        <button class="filter-btn" data-filter="tools" role="tab" aria-selected="false">Tools</button>
+        <button class="filter-btn" data-filter="care" role="tab" aria-selected="false">Plant Food</button>
+      </div>
+
+      <div class="product-grid" id="productGrid"><!-- injected by JS --></div>
+    </div>
+  </section>
+
+  <!-- ============ CARE NOTES ============ -->
+  <section class="care-section" id="care">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Three things that keep a plant alive</h2>
+        <p>Not a full guide — just the three mistakes we watch new plant owners make every week.</p>
+      </div>
+      <div class="care-grid">
+        <div class="care-card">
+          <span class="care-num">Light</span>
+          <h3>Match the pot to the window, not the room</h3>
+          <p>"Bright indirect light" means a spot near a window, not across the room from one. If a plant's leaves are reaching or paling, it's asking to move six feet closer.</p>
+        </div>
+        <div class="care-card">
+          <span class="care-num">Water</span>
+          <h3>Check the soil, not the calendar</h3>
+          <p>Skip the weekly schedule. Push a finger two knuckles into the soil — dry, water it; damp, wait. This alone fixes most overwatering deaths.</p>
+        </div>
+        <div class="care-card">
+          <span class="care-num">Pot</span>
+          <h3>Drainage matters more than looks</h3>
+          <p>A beautiful pot with nowhere for water to go will eventually rot the roots. We only sell planters with a drainage hole, or a nested plastic liner that has one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT / NEWSLETTER ============ -->
+  <section class="about-section" id="about">
+    <div class="wrap about-inner">
+      <div>
+        <h2>Still just one stairwell</h2>
+        <p>Fernwood started as six plants on a fire escape and a spreadsheet of who kept killing their pothos. We're still small on purpose — every order is packed by someone who can tell you which of our plants sulks in winter.</p>
+      </div>
+      <form class="newsletter" id="newsletterForm">
+        <label for="newsletterEmail">Get one email a month, mostly about soil</label>
+        <div class="newsletter-row">
+          <input type="email" id="newsletterEmail" placeholder="you@email.com" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </div>
+        <p class="newsletter-note" id="newsletterNote" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="logo-mark">Fernwood</span>
+      <p>A small plant shop. Brooklyn, NY.</p>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h4>Shop</h4>
+        <a href="#shop">Plants</a>
+        <a href="#shop">Pots &amp; Planters</a>
+        <a href="#shop">Tools</a>
+      </div>
+      <div>
+        <h4>Shop info</h4>
+        <a href="#care">Plant care</a>
+        <a href="#about">About us</a>
+        <a href="#top">Shipping</a>
+      </div>
+    </div>
+  </div>
+  <p class="footer-fine">© 2026 Fernwood. Built with HTML, CSS &amp; JavaScript — no frameworks, just like our plant stands.</p>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-label="Shopping cart" aria-hidden="true">
+  <div class="cart-drawer-head">
+    <h2>Your cart</h2>
+    <button class="icon-btn" id="cartClose" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"><!-- injected by JS --></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span>Subtotal</span>
+      <span id="cartTotal">$0.00</span>
+    </div>
+    <p class="cart-shipping-note">Shipping and any live-plant guarantee are calculated at checkout.</p>
+    <button class="btn btn-primary btn-block" id="checkoutBtn">Checkout</button>
+  </div>
+</aside>
+
+<script src="js/main.js"></script>
+</body>
+</html>
